@@ -66,7 +66,7 @@ description: "Email validation task list"
 
 - [ ] T011 [US1] 實作 `src/EmailValidator/Services/EmailValidationService.cs`（trim、符號白名單、依 FR-001~FR-010 判斷布林結果）
 - [ ] T012 [US1] 將服務註冊於 `Program.cs` 並注入 CLI 層，確保以介面呼叫
-- [ ] T013 [US1] 實作 CLI 命令 `src/EmailValidator/Cli/ValidateEmailCommand.cs`，解析參數並輸出結果/錯誤碼
+- [ ] T013 [US1] 實作 CLI 命令 `src/EmailValidator/Cli/ValidateEmailCommand.cs`，解析參數並在 STDOUT 輸出布林結果（`true`/`false`）
 - [ ] T014 [US1] 更新 `contracts/email-validation.openapi.yaml` 的 `/validation/email` 節點範例與描述
 
 **Checkpoint**: 單筆驗證流程可獨立 Demo，測試全數通過。
