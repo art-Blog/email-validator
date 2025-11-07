@@ -83,11 +83,6 @@ components:
       properties:
         isValid:
           type: boolean
-        normalizedEmail:
-          type: string
-          nullable: true
-        failureReason:
-          $ref: '#/components/schemas/FailureReason'
       required:
         - isValid
     BatchEntry:
@@ -120,19 +115,17 @@ components:
       properties:
         email:
           type: string
-        failureReason:
-          $ref: '#/components/schemas/FailureReason'
         lineNumber:
           type: integer
           minimum: 1
       required:
         - email
-        - failureReason
     RuleSummary:
       type: object
       properties:
         code:
-          $ref: '#/components/schemas/FailureReason'
+          type: string
+          description: FR 編號（例如 FR-001）
         description:
           type: string
         testId:
@@ -148,15 +141,3 @@ components:
         - BatchImport
         - Audit
       default: Registration
-    FailureReason:
-      type: string
-      enum:
-        - EmptyInput
-        - MissingAt
-        - MultipleAt
-        - EmptyLocal
-        - EmptyDomain
-        - MissingDot
-        - DotAtEdge
-        - WhitespaceDetected
-        - InvalidSymbol

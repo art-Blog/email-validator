@@ -17,7 +17,7 @@
 
 ### Decision 3: 批次處理以 1,000 筆 chunk 串流解析
 - **Decision**: CSV 批次處理時採逐行串流，1,000 筆為一批送入驗證服務，避免載入整個檔案。
-- **Rationale**: 即使有 10k 筆輸入，也只需常數級記憶體；失敗案例可立即回報。
+- **Rationale**: 在 2k 筆輸入上限下依舊僅需常數級記憶體，且可在每批完成後立即回報無效項目。
 - **Alternatives considered**: 全量載入記憶體（占用過高）、逐筆同步處理（I/O 次數多且難以平行）。
 
 ### Decision 4: xUnit `MemberData` 推動資料驅動測試

@@ -28,9 +28,9 @@ and must remain synchronized with the Email Validator constitution.
 **Testing**: `dotnet test`（xUnit）於 Red-Green-Refactor 週期前後執行，含單元 + 批次整合測試  
 **Target Platform**: Linux 驗證的 ASP.NET Core 10 console host（Generic Host）  
 **Project Type**: 單一 console 專案，CLI 進入點呼叫服務層  
-**Performance Goals**: 單筆驗證 <100ms；95% 註冊請求 1 秒內回應；批次 10k 筆於 5 秒內完成  
+**Performance Goals**: 單筆驗證 <100ms；95% 註冊請求 1 秒內回應；批次 2k 筆於 3 秒內完成  
 **Constraints**: 僅使用框架內建 DI/Configuration/Logging、服務層包裝所有共用邏輯、全文件以 zh-TW 撰寫  
-**Scale/Scope**: 支援單筆與批次（CSV）驗證；批次作業量體以 10k 筆為上限，並行作業交由呼叫端控制
+**Scale/Scope**: 支援單筆與批次（CSV）驗證；批次作業量體以 2k 筆為上限，並行作業交由呼叫端控制
 
 ## Constitution Check
 
@@ -69,7 +69,7 @@ specs/[###-feature]/
 ```text
 src/
 └── EmailValidator/
-    ├── Models/              # EmailValidationRequest, ValidationOutcome
+    ├── Models/              # EmailValidationRequest, ValidationResult, BatchValidationSummary
     ├── Services/            # IEmailValidationService + implementation
     ├── Cli/                 # Console handlers / argument parsing
     └── Infrastructure/      # DI registration, configuration, logging helpers
@@ -91,7 +91,7 @@ tests/
 - Research Email 符號允許範圍與 RFC 兼容性，確認使用 `+ . - _` 可涵蓋主要使用情境。
 - Research .NET 內建 `MailAddress` vs 手寫驗證的優缺點，決定採用手寫迴圈並對應測試策略。
 - Best practices：整理 xUnit 在字串資料驅動測試的模式，建立共享資料列產生器以覆蓋多案例。
-- Patterns：彙整批次 CSV 驗證常見流程（串流/分批），確立 10k 筆輸入的處理方式與記憶體界線。
+- Patterns：彙整批次 CSV 驗證常見流程（串流/分批），確立 2k 筆輸入的處理方式與記憶體界線。
 
 ### 交付
 - `research.md`：紀錄每項決策、理由與備選方案，提供日後變更評估依據。
@@ -100,7 +100,7 @@ tests/
 ## Phase 1：設計、資料模型與合約
 
 ### 任務
-1. 依 spec 萃取 `EmailValidationRequest`、`ValidationOutcome` 實體與欄位，於 `data-model.md` 描述欄位型別、限制、狀態。
+1. 依 spec 萃取 `EmailValidationRequest`、`ValidationResult`、`BatchValidationSummary` 實體與欄位，於 `data-model.md` 描述欄位型別、限制、狀態。
 2. 產生 OpenAPI（`contracts/email-validation.openapi.yaml`）涵蓋單筆驗證、批次驗證、規則查詢三個端點，供未來服務/CLI 或其他服務參考。
 3. 撰寫 `quickstart.md`，說明如何執行 `dotnet test`、使用 CLI、匯入名單與檢視報告。
 4. 執行 `.specify/scripts/bash/update-agent-context.sh codex` 更新代理知識，僅新增本次規畫涉及的技術與流程。

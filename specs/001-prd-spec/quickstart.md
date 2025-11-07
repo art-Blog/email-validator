@@ -31,7 +31,7 @@
    - CSV 需含 `email` 欄位，選填 `lineNumber`。
 
 ## 4. 檢視規則與報告
-- `./email-validator rules`：輸出所有 FailureReason、描述與測試編號。
+- `./email-validator rules`：輸出所有 FR-001~FR-010 規則、描述與測試編號。
 - 批次命令會在 `--output` 指定位置生成 `BatchReport` JSON，包含通過/失敗統計與詳細錯誤。
 
 ## 5. 常見疑難排解

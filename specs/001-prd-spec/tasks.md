@@ -45,7 +45,7 @@ description: "Email validation task list"
 **Purpose**: 建立共用模型、DI 組態與測試資料，所有故事須依賴此層。
 
 - [ ] T004 設定 `src/EmailValidator/Program.cs` 使用 `Host.CreateApplicationBuilder` 並註冊 Logging/Configuration/DI
-- [ ] T005 建立 `src/EmailValidator/Models/EmailValidationRequest.cs`、`ValidationOutcome.cs`、`ValidationFailureCode.cs`，定義欄位與不可變屬性
+- [ ] T005 建立 `src/EmailValidator/Models/EmailValidationRequest.cs`、`ValidationResult.cs`、`BatchValidationSummary.cs`，定義欄位與不可變屬性
 - [ ] T006 建立 `src/EmailValidator/Services/IEmailValidationService.cs` 介面（`ValidateSingleAsync`、`ValidateBatchAsync`）
 - [ ] T007 [P] 建立 CLI 框架 `src/EmailValidator/Cli/CliModule.cs`，處理命令註冊與參數剖析
 - [ ] T008 [P] 建立測試資料共用類別 `tests/Unit/TestData/EmailSamples.cs`，列出合法與不合法案例供 MemberData 使用
@@ -65,7 +65,7 @@ description: "Email validation task list"
 
 ### Implementation for User Story 1
 
-- [ ] T012 [US1] 實作 `src/EmailValidator/Services/EmailValidationService.cs` 單筆驗證邏輯（trim、符號白名單、規則對應 FailureReason）
+- [ ] T012 [US1] 實作 `src/EmailValidator/Services/EmailValidationService.cs` 單筆驗證邏輯（trim、符號白名單、依 FR-001~FR-010 判斷布林結果）
 - [ ] T013 [US1] 將服務註冊於 `Program.cs` 並注入 CLI 層，確保以介面呼叫
 - [ ] T014 [US1] 實作 CLI 命令 `src/EmailValidator/Cli/ValidateEmailCommand.cs`，解析參數並輸出結果/錯誤碼
 - [ ] T015 [US1] 建立 `docs/rules-summary.md` 的初稿（列出 FR-001~FR-010），供 QA 對照與 Story 3 後續擴充
@@ -77,7 +77,7 @@ description: "Email validation task list"
 ## Phase 4: User Story 2 - 批次名單清理 (Priority: P2)
 
 **Goal**: 以串流方式驗證 CSV 名單，產出 BatchReport 並降低退信率。
-**Independent Test**: 整合測試餵入含 10k 筆資料的檔案（可用生成檔案模擬），驗證報告統計與失敗紀錄。
+**Independent Test**: 整合測試餵入含 2k 筆資料的檔案（可用生成檔案模擬），驗證報告統計與無效清單。
 
 ### Tests for User Story 2 (MANDATORY)
 
@@ -92,7 +92,7 @@ description: "Email validation task list"
 - [ ] T021 [US2] 實作報告輸出 `reports/BatchReportWriter.cs`，輸出成功/失敗統計與 `InvalidEntries`
 - [ ] T022 [US2] 更新 `quickstart.md` 批次操作章節，加入 CLI 範例與報告格式
 
-**Checkpoint**: 批次命令可處理 10k 筆資料並輸出 JSON 報告。
+**Checkpoint**: 批次命令可處理 2k 筆資料並輸出 JSON 報告。
 
 ---
 
@@ -103,7 +103,7 @@ description: "Email validation task list"
 
 ### Tests for User Story 3 (MANDATORY)
 
-- [ ] T023 [P] [US3] 在 `tests/Unit/DocumentationConsistencyTests.cs` 比對 `docs/rules-summary.md` 與 FailureReason 列表一致性
+- [ ] T023 [P] [US3] 在 `tests/Unit/DocumentationConsistencyTests.cs` 驗證 `docs/rules-summary.md` 是否完整列出 FR-001~FR-010 及其對應的測試案例 ID
 - [ ] T024 [P] [US3] 在 `tests/Integration/RulesEndpointTests.cs` 驗證 `/validation/rules` API 或 CLI `rules` 命令輸出的內容
 
 ### Implementation for User Story 3
@@ -119,10 +119,9 @@ description: "Email validation task list"
 
 ## Phase N: Polish & Cross-Cutting Concerns
 
-- [ ] T029 針對 `EmailValidationService` 與 CLI 命令執行效能分析（BenchmarkDotNet 或簡易 Stopwatch），確保單筆 <100ms、批次 10k 筆 <5 秒
-- [ ] T030 [P] 撰寫 `docs/operations-playbook.md`，描述如何於 Linux 主機部署與監控 console 服務
-- [ ] T031 [P] 檢查 `AGENTS.md` 與 `quickstart.md`，同步最終命令與依賴資訊
-- [ ] T032 執行整體 `dotnet test`、CLI 手動驗證與 `docs/rules-summary.md` 最終審核，準備發佈
+- [ ] T029 針對 `EmailValidationService` 與 CLI 命令執行效能分析（BenchmarkDotNet 或簡易 Stopwatch），確保單筆 <100ms、批次 2k 筆 <3 秒
+- [ ] T030 [P] 檢查 `AGENTS.md` 與 `quickstart.md`，同步最終命令與依賴資訊
+- [ ] T031 執行整體 `dotnet test`、CLI 手動驗證與 `docs/rules-summary.md` 最終審核，準備發佈
 
 ---
 

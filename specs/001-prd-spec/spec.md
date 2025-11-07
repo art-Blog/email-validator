@@ -85,7 +85,7 @@ shared service layer within the ASP.NET Core 10 console host.
 - **FR-005**: domain 必須包含至少一個 `.`，且 `.` 不得在首尾，否則視為無效。
 - **FR-006**: 只要字串中含空白或控制字元（包含中間空格、換行、Tab），必須判定為無效。
 - **FR-007**: 驗證應忽略大小寫；`USER@EXAMPLE.COM` 與 `user@example.com` 結果一致。
-- **FR-008**: 驗證結果僅提供布林值；外部流程負責後續處理（例如提示訊息或資料清理）。
+- **FR-008**: 驗證服務對單筆與批次輸入皆僅回傳布林結果（有效/無效）；批次報告最多僅列出無效 Email 清單與筆數統計，不提供額外錯誤代碼或訊息，外部流程自行決定提示內容。
 - **FR-009**: 必須產出書面規則摘要與測試報告，列出每條規則對應的自動化測試案例。
 - **FR-010**: local-part 僅允許英數字與符號 `+ . - _`；若包含其他特殊符號則判定為無效。
 
@@ -99,7 +99,8 @@ shared service layer within the ASP.NET Core 10 console host.
 ### Key Entities
 
 - **EmailValidationRequest**: 來源流程提供的原始 Email 字串與來源管道（註冊、匯入等），僅供紀錄與測試覆蓋。
-- **ValidationOutcome**: 布林結果與觸發的規則代碼（僅於測試/報表使用），協助 QA 對照規格。
+- **ValidationResult**: 布林欄位 `IsValid` 代表是否通過；用於單筆驗證或批次每筆結果，無其他欄位。
+- **BatchValidationSummary**: 包含 `Total`, `ValidCount`, `InvalidEmails (List<string>)`，僅列出無效 Email 清單供使用者刪除，無錯誤代碼。
 
 ## Assumptions & Dependencies
 
@@ -112,6 +113,6 @@ shared service layer within the ASP.NET Core 10 console host.
 ### Measurable Outcomes
 
 - **SC-001**: 95% 以上的註冊流程能在 1 秒內得到驗證結果並阻擋所有不符規則的 Email。
-- **SC-002**: 批次名單清理時，100% 的無效格式皆被攔截，且合法地址的誤判率低於 1%。
+- **SC-002**: 批次名單（最高 2,000 筆）驗證時，必須攔截所有無效格式且合法地址的誤判率低於 1%。
 - **SC-003**: 規則文件與測試報告在發佈後可供 QA 與合規人員查閱，審查完成時間較現況縮短 30%。
 - **SC-004**: 自動化測試套件涵蓋所有列舉規則並於 CI 中達到 100% 通過率後才能發佈。
