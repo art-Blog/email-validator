@@ -5,6 +5,8 @@
 **Status**: Draft  
 **Input**: User description: "$ARGUMENTS"
 
+> **語言要求**：整份規格需使用繁體中文 (zh-TW)；僅在引用程式碼或正式英文字詞時可保留原文。
+
 ## User Scenarios & Testing *(mandatory)*
 
 <!--

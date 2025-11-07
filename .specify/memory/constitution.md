@@ -1,15 +1,10 @@
 <!--
 Sync Impact Report
-Version change: 0.0.0 -> 1.0.0
+Version change: 1.0.0 -> 1.1.0
 Modified principles:
-- Template Principle 1 -> Test-Driven Delivery Mandate
-- Template Principle 2 -> KISS-First Simplicity
-- Template Principle 3 -> SOLID-Centered Design Contracts
-- Template Principle 4 -> ASP.NET Core 10 Console Baseline
-- Template Principle 5 -> Service-Wrapped Operations
+- Added VI. zh-TW Documentation Standard
 Added sections:
-- Technology Stack Standards
-- Delivery Workflow & Quality Gates
+- None
 Removed sections:
 - None
 Templates requiring updates:
@@ -65,6 +60,14 @@ side effects and reusable logic for CLI commands or future hosts.
 - Rationale: service wrappers isolate complexity, simplify mocking for TDD, and allow future reuse
   by other front-ends.
 
+### VI. zh-TW Documentation Standard
+All human-facing documents (PRDs, specs, plans, tasks, README, release notes) must be authored in
+Traditional Chinese (zh-TW) to ensure consistent communication across teams.
+- Rules: narrative text, acceptance criteria, and checklist items use zh-TW; English terms remain only
+  for code identifiers or when quoting canonical API names.
+- Rationale: a unified language standard shortens review cycles and keeps stakeholder alignment
+  without ad-hoc translation.
+
 ## Technology Stack Standards
 
 - Language & Runtime: C# targeting .NET 10 SDK with ASP.NET Core 10 console host templates.
@@ -82,6 +85,8 @@ side effects and reusable logic for CLI commands or future hosts.
 3. Keep console UX simple: arguments/STDIN in, STDOUT/STDERR out, with services handling business
    logic.
 4. Document service boundaries and dependency graphs in specs to maintain SOLID compliance.
+5. Validate every project artifact for zh-TW coverage before review; documents in other languages
+   must be localized prior to approval.
 
 ## Governance
 
@@ -93,4 +98,4 @@ side effects and reusable logic for CLI commands or future hosts.
 - Versioning: MAJOR for altered principles/governance, MINOR for new principles/sections, PATCH for
   clarifications.
 
-**Version**: 1.0.0 | **Ratified**: 2025-11-07 | **Last Amended**: 2025-11-07
+**Version**: 1.1.0 | **Ratified**: 2025-11-07 | **Last Amended**: 2025-11-07

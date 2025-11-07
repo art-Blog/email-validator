@@ -8,6 +8,8 @@ description: "Task list template for feature implementation"
 **Input**: Design documents from `/specs/[###-feature-name]/`
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
 
+> **語言要求**：所有任務描述、備註與檢查點必須以繁體中文 (zh-TW) 撰寫，除非為檔名或程式識別字。
+
 **Tests**: All stories MUST start with failing tests (unit + integration as applicable) per the TDD
 mandate. List them explicitly before implementation tasks.
 

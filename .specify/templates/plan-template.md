@@ -6,6 +6,8 @@
 **Note**: This template is filled in by the `/speckit.plan` command (or an equivalent planning flow)
 and must remain synchronized with the Email Validator constitution.
 
+> **語言要求**：除非為程式識別字或官方名詞，整份計畫必須以繁體中文 (zh-TW) 撰寫。
+
 ## Summary
 
 [Extract from feature spec: primary requirement + technical approach from research]
