@@ -24,21 +24,16 @@
    ```bash
    ./bin/Release/net10.0/publish/email-validator validate --email user@example.com
    ```
-3. 批次驗證：
-   ```bash
-   ./email-validator batch --input ./samples/list.csv --output ./reports/result.json
-   ```
-   - CSV 需含 `email` 欄位，選填 `lineNumber`。
+3. 若需要名單清理，請於外層腳本迭代呼叫 `validate` 命令，每筆 Email 取得布林結果後自行清理。
 
 ## 4. 檢視規則與報告
 - `./email-validator rules`：輸出所有 FR-001~FR-010 規則、描述與測試編號。
-- 批次命令會在 `--output` 指定位置生成 `BatchReport` JSON，包含通過/失敗統計與詳細錯誤。
 
 ## 5. 常見疑難排解
 | 情境 | 處理方式 |
 |------|----------|
 | 測試失敗顯示 `InvalidSymbol` | 確認輸入僅包含英數與 `+ . - _`，其餘符號需在呼叫端先清理。|
-| 批次大量輸入導致 OOM | 確認 `--chunk-size` 參數為 1000（預設），避免一次載入全部資料。|
+| 需要大量名單清理 | 撰寫外部腳本串行呼叫 `validate` 命令，並以併發度控管效能。|
 | CLI 输出為英文 | 目前 CLI 訊息可在 `Resources/Strings.zh-TW.resx` 調整。
 
 ## 6. 後續步驟
