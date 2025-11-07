@@ -1,2 +1,6 @@
 .codex
 !.codex/prompts/
+bin/
+obj/
+*.user
+*.suo

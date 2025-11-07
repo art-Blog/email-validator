@@ -15,7 +15,9 @@ tests/
 
 ## Commands
 
-# Add commands for C# 13 / ASP.NET Core 10.0 console host (generic host)
+- `dotnet test EmailValidator.slnx` — 執行單元與整合測試（必須通過才可合併）
+- `dotnet run --project src/EmailValidator/EmailValidator.csproj -- validate --email user@example.com` — 驗證單筆 Email 並輸出布林結果
+- `dotnet run --project src/EmailValidator/EmailValidator.csproj -- rules` — 列出 FR-001~FR-010 與對應測試案例
 
 ## Code Style
 
