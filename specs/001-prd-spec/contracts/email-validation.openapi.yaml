@@ -1,0 +1,162 @@
+openapi: 3.1.0
+info:
+  title: Email Validation Service
+  version: 1.0.0
+  description: |
+    提供單筆與批次 Email 檢查，以及規則/測試報告查詢。
+servers:
+  - url: https://api.example.com
+    description: Placeholder host（實際由 CLI/Console 服務調用）
+paths:
+  /validation/email:
+    post:
+      summary: 驗證單一 Email
+      operationId: validateSingleEmail
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmailValidationRequest'
+      responses:
+        '200':
+          description: 成功回傳布林結果與正規化資訊
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmailValidationResult'
+  /validation/email/batch:
+    post:
+      summary: 批次驗證多筆 Email
+      operationId: validateBatchEmails
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                source:
+                  $ref: '#/components/schemas/ValidationSource'
+                entries:
+                  type: array
+                  minItems: 1
+                  maxItems: 10000
+                  items:
+                    $ref: '#/components/schemas/BatchEntry'
+              required:
+                - entries
+      responses:
+        '200':
+          description: 批次報告
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BatchReport'
+  /validation/rules:
+    get:
+      summary: 取得規則與測試案例對照
+      operationId: getValidationRules
+      responses:
+        '200':
+          description: 規則列表
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RuleSummary'
+components:
+  schemas:
+    EmailValidationRequest:
+      type: object
+      properties:
+        rawInput:
+          type: string
+          maxLength: 320
+        source:
+          $ref: '#/components/schemas/ValidationSource'
+      required:
+        - rawInput
+    EmailValidationResult:
+      type: object
+      properties:
+        isValid:
+          type: boolean
+        normalizedEmail:
+          type: string
+          nullable: true
+        failureReason:
+          $ref: '#/components/schemas/FailureReason'
+      required:
+        - isValid
+    BatchEntry:
+      type: object
+      properties:
+        email:
+          type: string
+        lineNumber:
+          type: integer
+          minimum: 1
+      required:
+        - email
+    BatchReport:
+      type: object
+      properties:
+        total:
+          type: integer
+        validCount:
+          type: integer
+        invalidEntries:
+          type: array
+          items:
+            $ref: '#/components/schemas/InvalidEntry'
+      required:
+        - total
+        - validCount
+        - invalidEntries
+    InvalidEntry:
+      type: object
+      properties:
+        email:
+          type: string
+        failureReason:
+          $ref: '#/components/schemas/FailureReason'
+        lineNumber:
+          type: integer
+          minimum: 1
+      required:
+        - email
+        - failureReason
+    RuleSummary:
+      type: object
+      properties:
+        code:
+          $ref: '#/components/schemas/FailureReason'
+        description:
+          type: string
+        testId:
+          type: string
+          description: 對應的自動化測試案例編號
+      required:
+        - code
+        - description
+    ValidationSource:
+      type: string
+      enum:
+        - Registration
+        - BatchImport
+        - Audit
+      default: Registration
+    FailureReason:
+      type: string
+      enum:
+        - EmptyInput
+        - MissingAt
+        - MultipleAt
+        - EmptyLocal
+        - EmptyDomain
+        - MissingDot
+        - DotAtEdge
+        - WhitespaceDetected
+        - InvalidSymbol
