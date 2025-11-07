@@ -3,7 +3,8 @@
 **Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [link]
 **Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
 
-**Note**: This template is filled in by the `/speckit.plan` command. See `.specify/templates/commands/plan.md` for the execution workflow.
+**Note**: This template is filled in by the `/speckit.plan` command (or an equivalent planning flow)
+and must remain synchronized with the Email Validator constitution.
 
 ## Summary
 
@@ -17,21 +18,30 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [single/web/mobile - determines source structure]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Language/Version**: C# 13 / ASP.NET Core 10.0 console host (generic host)  
+**Primary Dependencies**: .NET dependency injection, configuration, logging (`ILogger<T>`), xUnit  
+**Storage**: [if applicable, e.g., files, in-memory cache, PostgreSQL or N/A]  
+**Testing**: `dotnet test` (xUnit preferred) executed before and after implementation per TDD  
+**Target Platform**: Cross-platform console (Linux verification required)  
+**Project Type**: Single console project with services + CLI entrypoint  
+**Performance Goals**: [domain-specific, e.g., <200ms validation per email or NEEDS CLARIFICATION]  
+**Constraints**: Honor KISS, SOLID, and reusable service abstractions; list additional constraints here  
+**Scale/Scope**: [domain-specific, e.g., batch size, throughput, concurrency or NEEDS CLARIFICATION]
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- **TDD Evidence**: Identify the failing tests that will be authored first (unit + integration) and
+  how they prove feature correctness.
+- **KISS Alignment**: Explain how the solution remains the simplest viable approach and list any
+  complexity that needs explicit approval.
+- **SOLID Interfaces**: Document the services/interfaces touched or added and how dependencies are
+  injected.
+- **ASP.NET Core 10 Console Baseline**: Confirm the feature remains inside the console host and uses
+  built-in DI/config/logging primitives only.
+- **Service Wrappers**: List the shared operation services affected/introduced and how other callers
+  reuse them rather than duplicating logic.
 
 ## Project Structure
 

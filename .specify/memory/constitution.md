@@ -1,50 +1,96 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+Version change: 0.0.0 -> 1.0.0
+Modified principles:
+- Template Principle 1 -> Test-Driven Delivery Mandate
+- Template Principle 2 -> KISS-First Simplicity
+- Template Principle 3 -> SOLID-Centered Design Contracts
+- Template Principle 4 -> ASP.NET Core 10 Console Baseline
+- Template Principle 5 -> Service-Wrapped Operations
+Added sections:
+- Technology Stack Standards
+- Delivery Workflow & Quality Gates
+Removed sections:
+- None
+Templates requiring updates:
+- ✅ .specify/templates/plan-template.md
+- ✅ .specify/templates/spec-template.md
+- ✅ .specify/templates/tasks-template.md
+- ⚠ .specify/templates/commands (directory absent; no command templates to update)
+Follow-up TODOs:
+- None
+-->
+
+# Email Validator Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Test-Driven Delivery Mandate
+Tests drive every code change: define failing unit/integration tests before implementation, run
+them via automated pipelines, and keep the Red -> Green -> Refactor cadence visible in reviews.
+- Rules: all feature branches include new failing tests, builds block on missing or skipped tests,
+  and regression suites must cover every service entry point.
+- Rationale: enforcing TDD guarantees correctness in a validation-heavy product and documents
+  expected behavior better than ad-hoc notes.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. KISS-First Simplicity
+Prefer the smallest viable approach for every feature, minimizing abstractions, dependencies, and
+configuration until complexity is justified by a measurable need.
+- Rules: no speculative interfaces, stick to console-friendly I/O contracts, and document any
+  deviation from the simplest design as part of the plan review.
+- Rationale: a lightweight email validator thrives on clarity; simple code keeps onboarding and
+  audits fast.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. SOLID-Centered Design Contracts
+All production code honors SOLID: single-purpose classes, explicit interfaces, and dependency
+inversion around abstractions to keep validation logic testable and extendable.
+- Rules: services expose interfaces, implementations stay stateless where possible, and new
+  dependencies are injected rather than instantiated inline.
+- Rationale: SOLID boundaries enable feature flags, mockable services, and future protocol support
+  without rewrites.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. ASP.NET Core 10 Console Baseline
+The application runs as an ASP.NET Core 10.0 console host (generic host) targeting the latest LTS
+SDK, using built-in dependency injection, configuration, and logging primitives.
+- Rules: no alternate frameworks, CLI tooling must bootstrap via `Host.CreateApplicationBuilder`,
+  and cross-platform console behavior is validated on Linux.
+- Rationale: locking the runtime keeps operational scripts predictable and compatible with modern
+  .NET tooling.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Service-Wrapped Operations
+Shared operations (validation, formatting, transport) live inside dedicated services that encapsulate
+side effects and reusable logic for CLI commands or future hosts.
+- Rules: any reusable action must ship with a service + interface pair, consumers depend on the
+  abstraction, and services expose synchronous + async methods when latency-sensitive.
+- Rationale: service wrappers isolate complexity, simplify mocking for TDD, and allow future reuse
+  by other front-ends.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Technology Stack Standards
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- Language & Runtime: C# targeting .NET 10 SDK with ASP.NET Core 10 console host templates.
+- Tooling: `dotnet test` is the authoritative test runner; xUnit is preferred for unit coverage.
+- Observability: rely on `ILogger<T>` and structured logging; no custom logging frameworks.
+- Packaging: distribute via `dotnet publish` single-file console artifacts unless deployment demands
+  otherwise.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Delivery Workflow & Quality Gates
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+1. Author spec/plan updates that explicitly call out how TDD, KISS, SOLID, ASP.NET Core baseline,
+   and service reuse will be satisfied.
+2. Create tests first, demonstrate failing state, then implement features until tests pass; reviewers
+   reject PRs lacking this evidence.
+3. Keep console UX simple: arguments/STDIN in, STDOUT/STDERR out, with services handling business
+   logic.
+4. Document service boundaries and dependency graphs in specs to maintain SOLID compliance.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- This constitution overrides conflicting documents; deviations require an exception memo approved
+  by maintainers and recorded in specs.
+- Amendments demand a rationale, impact analysis on templates, and semantic version bump.
+- Compliance reviews occur at planning (Constitution Check), before merging (code review checklist),
+  and quarterly via architecture audits targeting TDD evidence, SOLID interfaces, and service reuse.
+- Versioning: MAJOR for altered principles/governance, MINOR for new principles/sections, PATCH for
+  clarifications.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-11-07 | **Last Amended**: 2025-11-07

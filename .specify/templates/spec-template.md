@@ -20,6 +20,9 @@
   - Demonstrated to users independently
 -->
 
+Per the constitution, describe the tests that will be written before implementation so reviewers can
+validate the TDD plan during the Constitution Check.
+
 ### User Story 1 - [Brief Title] (Priority: P1)
 
 [Describe this user journey in plain language]
@@ -82,6 +85,9 @@
   Fill them out with the right functional requirements.
 -->
 
+Document how requirements keep the solution simple (KISS), uphold SOLID interfaces, and reuse the
+shared service layer within the ASP.NET Core 10 console host.
+
 ### Functional Requirements
 
 - **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
@@ -94,6 +100,13 @@
 
 - **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
 - **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
+
+### Architecture Constraints (Constitution Alignment)
+
+- **AC-001**: Testing strategy proves TDD (list failing tests to be authored first).
+- **AC-002**: Design maintains KISS by [brief justification of the minimal approach].
+- **AC-003**: Enumerate services/interfaces touched and show SOLID-compliant injection.
+- **AC-004**: Confirm runtime stays within ASP.NET Core 10 console host + built-in DI/logging.
 
 ### Key Entities *(include if feature involves data)*
 
